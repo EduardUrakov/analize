@@ -1,0 +1,107 @@
+name: Audit
+
+# Запускается прокси-сервисом (dashboard/proxy) через workflow_dispatch.
+# Имя запуска «audit <run_id>» — по нему прокси находит статус прогона.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Адрес страницы для проверки'
+        required: true
+        type: string
+      checks:
+        description: 'Проверки через запятую: layout,touch,a11y,perf,funnel'
+        required: false
+        default: 'layout,touch,a11y,perf,funnel'
+        type: string
+      devices:
+        description: 'Устройства через запятую: webkit-emu,chromium-emu'
+        required: false
+        default: 'webkit-emu,chromium-emu'
+        type: string
+      price_check:
+        description: 'Проверять цену на странице (true/false)'
+        required: false
+        default: 'true'
+        type: string
+      run_id:
+        description: 'Идентификатор прогона (генерирует прокси)'
+        required: true
+        type: string
+
+run-name: audit ${{ inputs.run_id }}
+
+permissions:
+  contents: write
+
+# Прогоняем строго по одному: параллельные запуски писали бы в один репозиторий
+# и конкурировали за push. Очередь на стороне GitHub Actions.
+concurrency:
+  group: audit-queue
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: checks/package-lock.json
+
+      - name: Install dependencies
+        working-directory: checks
+        run: npm ci --no-audit --no-fund
+
+      - name: Install Playwright browsers
+        working-directory: checks
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Run audit
+        env:
+          AUDIT_URL: ${{ inputs.url }}
+          AUDIT_CHECKS: ${{ inputs.checks }}
+          AUDIT_DEVICES: ${{ inputs.devices }}
+          AUDIT_PRICE_CHECK: ${{ inputs.price_check }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          node checks/run-audit.mjs \
+            --url "$AUDIT_URL" \
+            --out "runs/$RUN_ID" \
+            --checks "$AUDIT_CHECKS" \
+            --devices "$AUDIT_DEVICES" \
+            --price-check "$AUDIT_PRICE_CHECK"
+
+      - name: Publish report
+        if: success()
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          mkdir -p "reports/$RUN_ID"
+          cp "runs/$RUN_ID/report.html" "reports/$RUN_ID/"
+          cp "runs/$RUN_ID/report.pdf" "reports/$RUN_ID/"
+          cp -r "runs/$RUN_ID/screenshots" "reports/$RUN_ID/screenshots"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "reports/$RUN_ID"
+          git commit -m "report: $RUN_ID" || echo "nothing to commit"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-${{ inputs.run_id }}
+          path: |
+            runs/${{ inputs.run_id }}/report.html
+            runs/${{ inputs.run_id }}/report.pdf
+            runs/${{ inputs.run_id }}/findings.json
+          retention-days: 14
+          if-no-files-found: warn

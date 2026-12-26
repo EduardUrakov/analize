@@ -1,0 +1,106 @@
+{
+  "_comment": [
+    "Шаблон findings.json. Скопировать в runs/<run>/findings.json.",
+    "Это единственный источник истины для отчёта. Отчёт рендерится из него, а не пишется вручную.",
+    "Поля и правила: method/evidence-protocol.md §1.",
+    "Перед сдачей прогнать: node checks/validate-findings.js --run runs/<run>"
+  ],
+
+  "run": "YYYY-MM-DD_client-slug",
+  "client": "Название клиента",
+  "generated_at": "ISO-8601",
+  "auditor": "Кто проводил",
+
+  "platform_note": {
+    "_comment": "Обязательно. Что реально проверено, а что эмулировалось.",
+    "ios": "webkit-emu | real-ios",
+    "android": "chromium-emu | real-android",
+    "agreed_with_client": true,
+    "not_covered": [
+      "Пункты, требующие реального устройства iPhone: safe-area, масштабирование полей ввода, bounce"
+    ]
+  },
+
+  "scenarios_coverage": {
+    "_comment": "Каждый из 9 сценариев: completed | partial | not_covered. Partial и not_covered требуют причины.",
+    "s1": { "status": "completed", "devices": ["webkit-emu", "chromium-emu"], "note": "" },
+    "s2": { "status": "completed", "devices": ["webkit-emu", "chromium-emu"], "note": "" },
+    "s3": { "status": "completed", "devices": ["webkit-emu", "chromium-emu"], "note": "" },
+    "s4": { "status": "completed", "devices": ["webkit-emu", "chromium-emu"], "note": "" },
+    "s5": { "status": "completed", "devices": ["webkit-emu", "real-android"], "note": "" },
+    "s6": { "status": "completed", "devices": ["webkit-emu", "chromium-emu"], "note": "" },
+    "s7": { "status": "completed", "devices": ["webkit-emu", "chromium-emu"], "note": "" },
+    "s8": { "status": "completed", "devices": ["real-ios", "real-android"], "note": "" },
+    "s9": { "status": "completed", "devices": ["all"], "note": "" }
+  },
+
+  "findings": [
+    {
+      "id": "F-01",
+      "scenario": "s4",
+      "step": "s4-03: Применение промокода",
+      "what_happened": "После ввода промокода итоговая сумма не изменилась, сообщение об ошибке отсутствует",
+      "expected": "Сумма становится 0 ₽ и появляется подтверждение применения промокода",
+      "device": "webkit-emu",
+      "env": "iOS 17.5 / Safari 17.5 / 390x844 / 4G",
+      "severity": "blocker",
+      "class": "judged",
+      "stage": "payment",
+      "screenshot": "screenshots/s4-03-promo-not-applied-blocker.png",
+      "repro": [
+        "Открыть https://example.com/checkout",
+        "Выбрать тариф «Год»",
+        "Ввести промокод TEST100",
+        "Нажать «Применить»"
+      ],
+      "recommendation": "Показывать подтверждение применения промокода и обновлённую сумму до нажатия «Оплатить»; при отказе — причину",
+      "conversion_impact": 5,
+      "effort": "M",
+      "metric": null,
+      "note": "",
+      "related": null
+    },
+    {
+      "id": "F-02",
+      "scenario": "checks",
+      "step": "layout:https://example.com/",
+      "what_happened": "Страница уходит в горизонтальный скролл на 62px",
+      "expected": "Документ не шире вьюпорта, горизонтального скролла нет",
+      "device": "chromium-emu",
+      "env": "Android 14 / Chrome 120 / 412x915 / 4G",
+      "severity": "blocker",
+      "class": "measured",
+      "stage": "landing",
+      "screenshot": "screenshots/layout-landing-chromium-emu.png",
+      "repro": [
+        "Открыть https://example.com/",
+        "Выставить вьюпорт 412x915",
+        "Смотреть вывод mobile-layout.json"
+      ],
+      "recommendation": "Убрать источник лишней ширины: таблица тарифов с фиксированной шириной колонок",
+      "conversion_impact": 4,
+      "effort": "M",
+      "metric": { "horizontal_overflow_px": 62 },
+      "note": "",
+      "related": null
+    }
+  ],
+
+  "hypotheses": {
+    "_comment": "Гипотезы без эвиденции. Не попадают в таблицу находок, идут отдельным разделом.",
+    "items": [
+      "Предположительно отвал на шаге регистрации выше из-за 7 полей. Не подтверждено: нет доступа к аналитике."
+    ]
+  },
+
+  "not_covered": {
+    "_comment": "Что не проверялось и почему. Обязательный раздел отчёта.",
+    "items": [
+      {
+        "what": "iOS-слой на реальном устройстве",
+        "why": "Устройство iPhone не предоставлено, согласована WebKit-эмуляция",
+        "impact": "Safe-area, масштабирование полей ввода и bounce не проверены"
+      }
+    ]
+  }
+}

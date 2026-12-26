@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Стенд: дефекты вёрстки</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: sans-serif; }
+
+  /* ФИКСИРОВААННЫЙ ДЕФЕКТ 1: горизонтальный скролл ~62px */
+  .wide-block { width: calc(100% + 62px); height: 40px; background: #eee; }
+
+  /* ФИКСИРОВАННЫЙ ДЕФЕКТ 2: элемент за правым краем вьюпорта */
+  .offscreen { position: absolute; left: 80%; width: 200px; height: 30px; background: #ddd; }
+
+  /* ФИКСИРОВАННЫЙ ДЕФЕКТ 3: обрезанный текст через overflow:hidden */
+  .clipped {
+    width: 120px; white-space: nowrap; overflow: hidden;
+    font-size: 15px; line-height: 1.4;
+  }
+
+  /* ФИКСИРОВАННЫЙ ДЕФЕКТ 4: текст мельче 12px */
+  .tiny { font-size: 9px; line-height: 1.3; }
+
+  /* ФИКСИРОВАННЫЙ ДЕФЕКТ 5: контент под фиксированной шапкой (шапка 60px) */
+  .header {
+    position: fixed; top: 0; left: 0; width: 100%; height: 60px;
+    background: #333; color: #fff; z-index: 10;
+  }
+  .under-header { margin-top: 10px; font-size: 15px; line-height: 1.4; }
+
+  /* ФИКСИРОВАННЫЙ ДЕФЕКТ 6: действие в нижней зоне экрана (< 44px от края) */
+  .bottom-action {
+    position: fixed; bottom: 8px; left: 16px;
+    height: 36px; padding: 0 16px; background: #06c; color: #fff; border: 0;
+  }
+
+  .spacer { height: 900px; }
+</style>
+</head>
+<body>
+  <div class="header">Шапка, которая накрывает контент</div>
+
+  <div class="under-header">Абзац текста, уходящий под фиксированную шапку</div>
+
+  <div class="wide-block">Блок шире вьюпорта на 62px</div>
+
+  <div class="offscreen">Элемент за пределами вьюпорта</div>
+
+  <div class="clipped">Очень длинная строка текста, которая обрезается контейнером</div>
+
+  <div class="tiny">Мелкий текст девять пикселей</div>
+
+  <div class="spacer">Прокрутка</div>
+
+  <button class="bottom-action">Оплатить</button>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "_comment": "Адреса локального стенда. Сервер: node checks/fixture/serve.js",
+
+  "pages": [
+    {
+      "id": "layout",
+      "url": "http://127.0.0.1:8787/layout.html",
+      "stage": "landing"
+    },
+    {
+      "id": "touch",
+      "url": "http://127.0.0.1:8787/touch.html",
+      "stage": "cabinet"
+    },
+    {
+      "id": "a11y",
+      "url": "http://127.0.0.1:8787/a11y.html",
+      "stage": "landing"
+    }
+  ],
+
+  "funnel_steps": [
+    {
+      "order": 1,
+      "id": "landing",
+      "label": "Лендинг",
+      "url": "http://127.0.0.1:8787/landing.html",
+      "stage": "landing"
+    },
+    {
+      "order": 2,
+      "id": "checkout",
+      "label": "Оформление подписки",
+      "url": "http://127.0.0.1:8787/funnel.html",
+      "stage": "payment"
+    }
+  ]
+}

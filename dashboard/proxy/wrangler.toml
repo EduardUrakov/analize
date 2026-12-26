@@ -1,0 +1,23 @@
+name = "ux-audit-proxy"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Лимиты запусков. Создайте namespace и подставьте id:
+#   wrangler kv namespace create RATE_LIMIT
+# Если оставить заглушку, Worker будет работать без rate limit (не рекомендуется).
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+# Репозиторий с workflow (owner/repo). Поправьте, если репозиторий называется иначе.
+GITHUB_REPO = "EduardUrakov/analize"
+WORKFLOW_FILE = "audit.yml"
+GIT_REF = "main"
+# Базовый URL сайта на GitHub Pages (project pages: /<repo>).
+PAGES_BASE = "https://eduardurakov.github.io/analize"
+# Origin'ы, которым разрешён CORS. Запятая, без пробелов.
+ALLOWED_ORIGINS = "https://eduardurakov.github.io,http://localhost:8080,http://127.0.0.1:8080"
+
+# Секрет задаётся отдельно:
+#   wrangler secret put GITHUB_TOKEN

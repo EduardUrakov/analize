@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Стенд: дефекты читаемости</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; font-family: sans-serif; padding: 16px; background: #fff; }
+
+  /* ФИКСИРОВАННЫЙ ДЕФЕКТ 1: контраст 1.6:1 — очень низкий (порог major) */
+  .low-contrast { color: #cccccc; background: #ffffff; font-size: 16px; line-height: 1.4; }
+
+  /* ФИКСИРОВАННЫЙ ДЕФЕКТ 2: контраст 3.4:1 — ниже AA для обычного текста */
+  .mid-contrast { color: #949494; background: #ffffff; font-size: 16px; line-height: 1.4; }
+
+  .ok-contrast { color: #222222; background: #ffffff; font-size: 16px; line-height: 1.4; }
+
+  /* ФИКСИРОВАННЫЙ ДЕФЕКТ 3: два изображения без alt */
+  .no-alt { width: 40px; height: 40px; background: #eee; margin-top: 16px; }
+
+  .with-alt { width: 40px; height: 40px; background: #eee; margin-top: 8px; }
+
+  /* ФИКСИРОВАННЫЙ ДЕФЕКТ 4: два поля без label */
+  form { margin-top: 16px; }
+  input { display: block; height: 36px; margin-bottom: 8px; }
+
+  /* ФИКСИРОВАННЫЙ ДЕФЕКТ 5: h1 → h3, пропуск уровня */
+  .headings { margin-top: 24px; }
+</style>
+</head>
+<body>
+  <div class="low-contrast">Текст с очень низким контрастом</div>
+
+  <div class="mid-contrast">Текст с контрастом ниже порога AA</div>
+
+  <div class="ok-contrast">Текст с нормальным контрастом</div>
+
+  <img class="no-alt" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+  <img class="no-alt" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+  <img class="with-alt" alt="Логотип" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+
+  <form>
+    <input type="text" placeholder="Введите email">
+    <input type="password" placeholder="Пароль">
+  </form>
+
+  <div class="headings">
+    <h1>Заголовок первого уровня</h1>
+    <h3>Заголовок третьего уровня после первого</h3>
+  </div>
+</body>
+</html>

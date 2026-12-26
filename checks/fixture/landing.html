@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Стенд: лендинг без цены на первом экране</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; font-family: sans-serif; padding: 16px; }
+  button { height: 48px; margin-top: 20px; padding: 0 24px; }
+
+  /* ФИКСИРОВАННЫЙ ДЕФЕКТ: цена есть на странице, но не видна без прокрутки */
+  .price-block { margin-top: 1400px; font-size: 18px; }
+</style>
+</head>
+<body>
+  <h1>Сервис по подписке</h1>
+  <p>Что мы делаем и для кого. Цены на первом экране нет.</p>
+  <button>Посмотреть тарифы</button>
+
+  <div class="price-block">Тарифы от 490 ₽ в месяц</div>
+</body>
+</html>

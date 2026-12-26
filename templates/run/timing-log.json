@@ -1,0 +1,92 @@
+{
+  "_comment": [
+    "Шаблон timing-log.json. Заполняется ПО МЕРЕ ХОДА прогона, не по памяти в конце.",
+    "Точка отсчёта: первое касание лендинга.",
+    "Точка окончания: T_working — человек реально пользуется продуктом, а не «оплата прошла».",
+    "См. method/evidence-protocol.md §4."
+  ],
+
+  "run": "YYYY-MM-DD_client-slug",
+  "device": "real-android",
+  "started_at": "ISO-8601",
+
+  "path": [
+    {
+      "step": "s1-01",
+      "label": "Первый визит на лендинг",
+      "started_at": "ISO-8601",
+      "ended_at": "ISO-8601",
+      "seconds": 0,
+      "screens": 1,
+      "note": ""
+    },
+    {
+      "step": "s2-01",
+      "label": "Выбор тарифа",
+      "started_at": "ISO-8601",
+      "ended_at": "ISO-8601",
+      "seconds": 0,
+      "screens": 1,
+      "note": ""
+    },
+    {
+      "step": "s3-01",
+      "label": "Регистрация",
+      "started_at": "ISO-8601",
+      "ended_at": "ISO-8601",
+      "seconds": 0,
+      "screens": 2,
+      "note": ""
+    },
+    {
+      "step": "s4-01",
+      "label": "Оплата промокодом",
+      "started_at": "ISO-8601",
+      "ended_at": "ISO-8601",
+      "seconds": 0,
+      "screens": 3,
+      "note": ""
+    },
+    {
+      "step": "s5-01",
+      "label": "Ожидание инструкции",
+      "started_at": "ISO-8601",
+      "ended_at": "ISO-8601",
+      "seconds": 0,
+      "screens": 0,
+      "note": "Время ожидания письма — отдельная метрика активации"
+    },
+    {
+      "step": "s5-02",
+      "label": "Подключение на телефоне",
+      "started_at": "ISO-8601",
+      "ended_at": "ISO-8601",
+      "seconds": 0,
+      "screens": 1,
+      "note": ""
+    }
+  ],
+
+  "checkpoints": {
+    "_comment": "Ключевые метрики активации. См. method/extended-checks.md d2.",
+    "T_paid": "ISO-8601 — оплата подтверждена",
+    "T_instruction": "ISO-8601 — пришла инструкция",
+    "T_working": "ISO-8601 — человек реально пользуется продуктом",
+    "minutes_paid_to_working": 0
+  },
+
+  "totals": {
+    "total_seconds": 0,
+    "steps_count": 0,
+    "screens_count": 0,
+    "errors_encountered": 0,
+    "support_contacts_needed": 0
+  },
+
+  "desktop_comparison": {
+    "_comment": "Заполняется после прогона на десктопе. Разница времени — отдельный вывод отчёта.",
+    "device": "desktop",
+    "total_seconds": 0,
+    "steps_count": 0
+  }
+}

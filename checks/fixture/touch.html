@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Стенд: дефекты тач-зон</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; font-family: sans-serif; padding: 16px; }
+
+  /* ФИКСИРОВАННЫЙ ДЕФЕКТ 1: кнопка 28x28 — меньше 44x44 */
+  .small-btn { width: 28px; height: 28px; padding: 0; border: 1px solid #999; }
+
+  /* ФИКСИРОВАННЫЙ ДЕФЕКТ 2: ссылка высотой 18px */
+  .small-link { display: inline-block; height: 18px; font-size: 14px; line-height: 18px; }
+
+  /* ФИКСИРОВАННЫЙ ДЕФЕКТ 3: две кнопки с зазором 2px */
+  .tight-row { display: flex; gap: 2px; margin-top: 24px; }
+  .tight-row button { height: 40px; padding: 0 14px; }
+
+  /* ФИКСИРОВАННЫЙ ДЕФЕКТ 4: очень маленькая цель 16x16 (порог major) */
+  .micro-btn { width: 16px; height: 16px; padding: 0; margin-top: 24px; }
+
+  .normal-btn { height: 48px; padding: 0 20px; margin-top: 24px; }
+
+  .row { margin-top: 16px; }
+</style>
+</head>
+<body>
+  <div class="row"><button class="small-btn">X</button></div>
+
+  <div class="row"><a class="small-link" href="#">Отмена</a></div>
+
+  <div class="tight-row">
+    <button>Продлить</button>
+    <button>Отменить</button>
+  </div>
+
+  <div class="row"><button class="micro-btn"></button></div>
+
+  <div class="row"><button class="normal-btn">Нормальная кнопка</button></div>
+</body>
+</html>

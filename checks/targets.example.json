@@ -1,0 +1,79 @@
+{
+  "_comment": [
+    "Скопировать в checks/targets.json и заполнить под конкретного клиента.",
+    "targets.json содержит адреса тестируемого сервиса — не коммитить в публичный репозиторий.",
+    "stage определяет вес шага в priority_score: landing | cabinet | payment | access | bot"
+  ],
+
+  "pages": [
+    {
+      "id": "landing",
+      "url": "https://example.com/",
+      "stage": "landing",
+      "note": "Первый экран, тест на 5 секунд"
+    },
+    {
+      "id": "pricing",
+      "url": "https://example.com/#pricing",
+      "stage": "landing",
+      "note": "Блок тарифов"
+    },
+    {
+      "id": "cabinet",
+      "url": "https://cab.example.com/",
+      "stage": "cabinet",
+      "note": "Отдельный поддомен кабинета"
+    },
+    {
+      "id": "checkout",
+      "url": "https://example.com/checkout",
+      "stage": "payment",
+      "note": "Экран оплаты"
+    }
+  ],
+
+  "funnel_steps": [
+    {
+      "order": 1,
+      "id": "landing",
+      "label": "Лендинг",
+      "url": "https://example.com/",
+      "stage": "landing"
+    },
+    {
+      "order": 2,
+      "id": "pricing",
+      "label": "Выбор тарифа",
+      "url": "https://example.com/#pricing",
+      "stage": "landing"
+    },
+    {
+      "order": 3,
+      "id": "signup",
+      "label": "Регистрация",
+      "url": "https://example.com/signup",
+      "stage": "cabinet"
+    },
+    {
+      "order": 4,
+      "id": "checkout",
+      "label": "Оплата",
+      "url": "https://example.com/checkout",
+      "stage": "payment"
+    },
+    {
+      "order": 5,
+      "id": "access",
+      "label": "Выдача доступа",
+      "url": "https://cab.example.com/access",
+      "stage": "access"
+    }
+  ],
+
+  "_viewports": {
+    "_comment": "Дефолты берутся из COMMON_ARGS. Переопределять флагом --width/--height.",
+    "iphone": { "width": 390, "height": 844 },
+    "android": { "width": 412, "height": 915 },
+    "small_android": { "width": 360, "height": 800 }
+  }
+}

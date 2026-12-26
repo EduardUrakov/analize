@@ -1,0 +1,25 @@
+{
+  "name": "subscription-audit-checks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic checks for subscription service UX audit",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "layout": "node mobile-layout.js",
+    "touch": "node touch-targets.js",
+    "perf": "node perf.js",
+    "contrast": "node a11y-contrast.js",
+    "funnel": "node funnel.js",
+    "merge": "node merge-findings.js",
+    "validate": "node validate-findings.js",
+    "report": "node render-report.js",
+    "pdf": "node render-pdf.js",
+    "stand": "node fixture/serve.js"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

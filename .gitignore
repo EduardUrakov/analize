@@ -1,0 +1,33 @@
+# Данные клиентов. Содержат артефакты под NDA — не коммитить.
+runs/*/
+!runs/README.md
+
+# Адреса тестируемого сервиса. Заполняются под клиента.
+checks/targets.json
+checks/targets.*.json
+
+# Временные каталоги самотеста
+checks/runs/
+
+# Зависимости
+checks/node_modules/
+dashboard/proxy/node_modules/
+node_modules/
+
+# Кэш wrangler (Cloudflare Worker)
+dashboard/proxy/.wrangler/
+
+# Артефакты браузеров и трассировок
+*.webm
+*.zip
+test-results/
+playwright-report/
+
+# Служебное
+.DS_Store
+Thumbs.db
+*.log
+
+# Подписанные NDA хранятся отдельно от репозитория
+templates/nda-signed*
+runs/*/intake.md

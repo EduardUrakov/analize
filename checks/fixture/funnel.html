@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Стенд: трение воронки</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; font-family: sans-serif; padding: 16px; }
+  form { margin-top: 16px; }
+  label { display: block; font-size: 14px; margin-top: 12px; }
+  input { display: block; height: 38px; width: 100%; }
+  button { height: 48px; margin-top: 20px; padding: 0 24px; }
+
+  /* Цена уводится за пределы первого экрана — 1400px от верха */
+  .price-block { margin-top: 1400px; font-size: 18px; }
+</style>
+</head>
+<body>
+  <h1>Оформление подписки</h1>
+
+  <!-- ФИКСИРОВАННЫЙ ДЕФЕКТ: 6 обязательных полей на шаге оплаты (порог > 4) -->
+  <form>
+    <label>Имя <input type="text" required></label>
+    <label>Фамилия <input type="text" required></label>
+    <label>Email <input type="email" required></label>
+    <label>Телефон <input type="tel" required></label>
+    <label>Адрес <input type="text" required></label>
+    <label>ИНН <input type="text" required></label>
+  </form>
+
+  <button type="submit">Оплатить</button>
+
+  <!-- ФИКСИРОВАННЫЙ ДЕФЕКТ: цена есть, но не видна без прокрутки -->
+  <div class="price-block">Стоимость: 5 880 ₽ в год</div>
+</body>
+</html>
