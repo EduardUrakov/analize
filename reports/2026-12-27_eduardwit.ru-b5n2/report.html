@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчёт UX-аудита — eduardwit.ru</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #16181d; --muted: #5d6470; --line: #e3e6ea;
+    --blocker: #b3261e; --major: #a35a00; --minor: #3f6d3f; --accent: #1a4d8f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 24px 80px; }
+  header.top { border-bottom: 2px solid var(--fg); padding-bottom: 20px; margin-bottom: 32px; }
+  .kicker { text-transform: uppercase; letter-spacing: .09em; font-size: 12px; color: var(--muted); }
+  h1 { font-size: 30px; line-height: 1.2; margin: 8px 0 6px; }
+  .sub { color: var(--muted); font-size: 14px; }
+  h2 { font-size: 20px; margin: 44px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 10px; line-height: 1.35; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 8px; }
+  .tile { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; min-width: 132px; }
+  .tile .n { font-size: 26px; font-weight: 600; line-height: 1.1; }
+  .tile .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .note { background: #f7f8fa; border-left: 3px solid var(--accent); padding: 14px 18px; border-radius: 0 8px 8px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+  .st.ok { color: var(--minor); } .st.warn { color: var(--major); } .st.na { color: var(--muted); }
+  .reason { color: var(--muted); font-size: 13px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .card.sev-blocker { border-left: 4px solid var(--blocker); }
+  .card.sev-major { border-left: 4px solid var(--major); }
+  .card.sev-minor { border-left: 4px solid var(--minor); }
+  .card-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .idx { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .meta { font-size: 12px; color: var(--muted); margin-left: auto; }
+  .sev { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; padding: 2px 8px; border-radius: 999px; color: #fff; }
+  .sev-blocker { background: var(--blocker); } .sev-major { background: var(--major); } .sev-minor { background: var(--minor); }
+  .expected, .rec { margin: 6px 0; font-size: 14px; }
+  .occ { margin: 14px 0 4px; }
+  .dev { font-size: 12px; background: #eef1f5; padding: 2px 6px; border-radius: 4px; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; font-size: 13px; color: var(--accent); }
+  .metrics { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .metrics code { background: #f7f8fa; padding: 6px 8px; border-radius: 4px; display: block; overflow-x: auto; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; border: 1px solid var(--line); border-radius: 6px; display: block; }
+  .shots figcaption { font-size: 11px; color: var(--muted); margin-top: 4px; word-break: break-all; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  @media print { details { open: true; } .shots { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">UX-аудит · пилотный прогон</div>
+  <h1>eduardwit.ru</h1>
+  <div class="sub">Каталог прогона <code>/home/runner/work/analize/analize/runs/2026-12-27_eduardwit.ru-b5n2</code> · сформировано 2026-12-27 10:36:31 UTC</div>
+</header>
+
+<div class="tiles">
+  <div class="tile"><div class="n">9</div><div class="l">Уникальных проблем</div></div>
+  <div class="tile"><div class="n">15</div><div class="l">Записей в реестре</div></div>
+  <div class="tile"><div class="n">0</div><div class="l">Блокеров</div></div>
+  <div class="tile"><div class="n">3</div><div class="l">Существенных</div></div>
+  <div class="tile"><div class="n">6</div><div class="l">Незначительных</div></div>
+</div>
+<p class="sub">Записей в реестре больше, чем проблем: одна проблема на разных страницах и устройствах даёт отдельную запись. Отчёт показывает проблемы, реестр — все замеры.</p>
+
+<section class="note"><h2>Платформенная оговорка</h2><p>Все замеры получены в эмуляции мобильный профиль: webkit-emu (390×844, DPR 3, движок WebKit), chromium-emu (412×915, DPR 3, движок Chromium). Реальный iPhone и реальный Android в этом прогоне не использовались, поэтому каждое значение несёт метку устройства. WebKit-эмуляция повторяет движок Safari, но не платформу iOS: системные элементы iOS, жесты и поведение WKWebView в ней не воспроизводятся.</p></section>
+
+<h2>Покрытие сценариев</h2>
+<table>
+  <thead><tr><th>Сценарий</th><th>Статус</th><th>Почему</th></tr></thead>
+  <tbody>
+<tr><td>s1 · Лендинг, первый визит</td><td class="st warn">◐ partial</td><td class="reason">Автоматические замеры одной страницы: вёрстка, тач-зоны, контраст, скорость, воронка. Ручное прохождение не выполнялось.</td></tr>
+<tr><td>s2 · Выбор тарифа до оплаты</td><td class="st na">— not_covered</td><td class="reason">Ручной сценарий: автоматический прогон его не покрывает.</td></tr>
+<tr><td>s3 · Регистрация и вход</td><td class="st na">— not_covered</td><td class="reason">Ручной сценарий: автоматический прогон его не покрывает.</td></tr>
+<tr><td>s4 · Оплата и промокод</td><td class="st na">— not_covered</td><td class="reason">Ручной сценарий: автоматический прогон его не покрывает.</td></tr>
+<tr><td>s5 · Выдача доступа</td><td class="st na">— not_covered</td><td class="reason">Ручной сценарий: автоматический прогон его не покрывает.</td></tr>
+<tr><td>s6 · Продление</td><td class="st na">— not_covered</td><td class="reason">Ручной сценарий: автоматический прогон его не покрывает.</td></tr>
+<tr><td>s7 · Отмена и возврат</td><td class="st na">— not_covered</td><td class="reason">Ручной сценарий: автоматический прогон его не покрывает.</td></tr>
+<tr><td>s8 · Telegram-бот</td><td class="st na">— not_covered</td><td class="reason">Ручной сценарий: автоматический прогон его не покрывает.</td></tr>
+<tr><td>s9 · Поддержка</td><td class="st na">— not_covered</td><td class="reason">Ручной сценарий: автоматический прогон его не покрывает.</td></tr>
+  </tbody>
+</table>
+
+<h2>Проблемы (9)</h2>
+
+  <article class="card sev-major">
+    <div class="card-head">
+      <span class="idx">#1</span>
+      <span class="sev sev-major">Существенно</span>
+      <span class="meta">score 3 · S · impact 3/5</span>
+    </div>
+    <h3>N поля формы без доступного имени</h3>
+    <p class="expected"><b>Ожидалось:</b> У каждого поля есть label или aria-label</p>
+    <p class="rec"><b>Рекомендация:</b> Добавить label к каждому полю формы; placeholder не заменяет label</p>
+
+    <table class="occ">
+      <thead><tr><th>Страница</th><th>Устройство</th><th>Замер</th><th>Класс</th></tr></thead>
+      <tbody>
+        <tr>
+              <td><code>https://eduardwit.ru/</code></td>
+              <td><span class="dev">chromium-emu</span></td>
+              <td>5 поля формы без доступного имени</td>
+              <td><span class="sev sev-major">major</span></td>
+            </tr>
+<tr>
+              <td><code>https://eduardwit.ru/</code></td>
+              <td><span class="dev">webkit-emu</span></td>
+              <td>5 поля формы без доступного имени</td>
+              <td><span class="sev sev-major">major</span></td>
+            </tr>
+      </tbody>
+    </table>
+
+    <details><summary>Метрики (2)</summary><div class="metrics"><code>{&quot;unnamed_count&quot;:5,&quot;items&quot;:[{&quot;tag&quot;:&quot;input&quot;,&quot;type&quot;:&quot;url&quot;,&quot;placeholder_only&quot;:true},{&quot;tag&quot;:&quot;input&quot;,&quot;type&quot;:&quot;text&quot;,&quot;placeholder_only&quot;:true},{&quot;tag&quot;:&quot;input&quot;,&quot;type&quot;:&quot;text&quot;,&quot;placeholder_only&quot;:true},{&quot;tag&quot;:&quot;input&quot;,&quot;type&quot;:&quot;text&quot;,&quot;placeholder_only&quot;:true},{&quot;tag&quot;:&quot;input&quot;,&quot;type&quot;:&quot;text&quot;,&quot;placeholder_only&quot;:true}]}</code><code>{&quot;unnamed_count&quot;:5,&quot;items&quot;:[{&quot;tag&quot;:&quot;input&quot;,&quot;type&quot;:&quot;url&quot;,&quot;placeholder_only&quot;:true},{&quot;tag&quot;:&quot;input&quot;,&quot;type&quot;:&quot;text&quot;,&quot;placeholder_only&quot;:true},{&quot;tag&quot;:&quot;input&quot;,&quot;type&quot;:&quot;text&quot;,&quot;placeholder_only&quot;:true},{&quot;tag&quot;:&quot;input&quot;,&quot;type&quot;:&quot;text&quot;,&quot;placeholder_only&quot;:true},{&quot;tag&quot;:&quot;input&quot;,&quot;type&quot;:&quot;text&quot;,&quot;placeholder_only&quot;:true}]}</code></div></details>
+
+    <details><summary>Скриншоты (2)</summary><div class="shots">
+             <figure><a href="screenshots/a11y-page-chromium-emu.png" target="_blank"><img src="screenshots/a11y-page-chromium-emu.png" alt="screenshots/a11y-page-chromium-emu.png" loading="lazy"></a><figcaption>a11y-page-chromium-emu.png</figcaption></figure>
+<figure><a href="screenshots/a11y-page-webkit-emu.png" target="_blank"><img src="screenshots/a11y-page-webkit-emu.png" alt="screenshots/a11y-page-webkit-emu.png" loading="lazy"></a><figcaption>a11y-page-webkit-emu.png</figcaption></figure>
+           </div></details>
+  </article>
+
+  <article class="card sev-major">
+    <div class="card-head">
+      <span class="idx">#2</span>
+      <span class="sev sev-major">Существенно</span>
+      <span class="meta">score 1.5 · M · impact 3/5</span>
+    </div>
+    <h3>Страница уходит в горизонтальный скролл на Npx</h3>
+    <p class="expected"><b>Ожидалось:</b> Документ не шире вьюпорта, горизонтального скролла нет</p>
+    <p class="rec"><b>Рекомендация:</b> Убрать источник лишней ширины: таблица тарифов, блок с фиксированной шириной или отсутствующий media-запрос</p>
+
+    <table class="occ">
+      <thead><tr><th>Страница</th><th>Устройство</th><th>Замер</th><th>Класс</th></tr></thead>
+      <tbody>
+        <tr>
+              <td><code>https://eduardwit.ru/</code></td>
+              <td><span class="dev">webkit-emu</span></td>
+              <td>Страница уходит в горизонтальный скролл на 29px</td>
+              <td><span class="sev sev-major">major</span></td>
+            </tr>
+      </tbody>
+    </table>
+
+    <details><summary>Метрики (1)</summary><div class="metrics"><code>{&quot;horizontal_overflow_px&quot;:29}</code></div></details>
+
+    <details><summary>Скриншоты (1)</summary><div class="shots">
+             <figure><a href="screenshots/layout-page-webkit-emu.png" target="_blank"><img src="screenshots/layout-page-webkit-emu.png" alt="screenshots/layout-page-webkit-emu.png" loading="lazy"></a><figcaption>layout-page-webkit-emu.png</figcaption></figure>
+           </div></details>
+  </article>
+
+  <article class="card sev-major">
+    <div class="card-head">
+      <span class="idx">#3</span>
+      <span class="sev sev-major">Существенно</span>
+      <span class="meta">score 1.5 · M · impact 3/5</span>
+    </div>
+    <h3>N элемент(ов) выводятся за пределами вьюпорта</h3>
+    <p class="expected"><b>Ожидалось:</b> Весь контент помещается в ширину экрана</p>
+    <p class="rec"><b>Рекомендация:</b> Ограничить ширину блоков и разрешить перенос строк</p>
+
+    <table class="occ">
+      <thead><tr><th>Страница</th><th>Устройство</th><th>Замер</th><th>Класс</th></tr></thead>
+      <tbody>
+        <tr>
+              <td><code>https://eduardwit.ru/</code></td>
+              <td><span class="dev">webkit-emu</span></td>
+              <td>15 элемент(ов) выводятся за пределами вьюпорта</td>
+              <td><span class="sev sev-major">major</span></td>
+            </tr>
+      </tbody>
+    </table>
+
+    <details><summary>Метрики (1)</summary><div class="metrics"><code>{&quot;offscreen_count&quot;:15,&quot;items&quot;:[{&quot;tag&quot;:&quot;div&quot;,&quot;text&quot;:&quot;EduardWIT\n            Портфолио: автоматизация, боты и AI\n  &quot;,&quot;overflow_px&quot;:20},{&quot;tag&quot;:&quot;div&quot;,&quot;text&quot;:&quot;EduardWIT&quot;,&quot;overflow_px&quot;:10},{&quot;tag&quot;:&quot;p&quot;,&quot;text&quot;:&quot;Здесь — разобранные кейсы в шести направлениях: AI, автомати&quot;,&quot;overflow_px&quot;:10},{&quot;tag&quot;:&quot;div&quot;,&quot;text&quot;:&quot;Услуги и цены\n                Смотреть кейсы&quot;,&quot;overflow_px&quot;:10},{&quot;tag&quot;:&quot;div&quot;,&quot;text&quot;:&quot;Про меня\n                    Меня зовут Эдуард\n             &quot;,&quot;overflow_px&quot;:20},{&quot;tag&quot;:&quot;div&quot;,&quot;text&quot;:&quot;Про меня\n                    Меня зовут Эдуард\n             &quot;,&quot;overflow_px&quot;:10},{&quot;tag&quot;:&quot;h2&quot;,&quot;text&quot;:&quot;Про меня&quot;,&quot;overflow_px&quot;:10},{&quot;tag&quot;:&quot;div&quot;,&quot;text&quot;:&quot;Меня зовут Эдуард&quot;,&quot;overflow_px&quot;:10},{&quot;tag&quot;:&quot;p&quot;,&quot;text&quot;:&quot;Автоматизирую бизнес-процессы и создаю веб-продукты, которые&quot;,&quot;overflow_px&quot;:10},{&quot;tag&quot;:&quot;p&quot;,&quot;text&quot;:&quot;Это портфолио, а не коммерческое предложение.\n              &quot;,&quot;overflow_px&quot;:10},{&quot;tag&quot;:&quot;p&quot;,&quot;text&quot;:&quot;Как я работаю: полный цикл — прототип, вёрстка, интеграции,\n&quot;,&quot;overflow_px&quot;:10},{&quot;tag&quot;:&quot;p&quot;,&quot;text&quot;:&quot;Кому подойду: малый и средний бизнес, стартапы на стадии MVP&quot;,&quot;overflow_px&quot;:10},{&quot;tag&quot;:&quot;div&quot;,&quot;text&quot;:&quot;6\n                            направлений в портфолио: AI, а&quot;,&quot;overflow_px&quot;:10},{&quot;tag&quot;:&quot;div&quot;,&quot;text&quot;:&quot;1–3 недели\n                            от брифа до рабочего &quot;,&quot;overflow_px&quot;:10},{&quot;tag&quot;:&quot;div&quot;,&quot;text&quot;:&quot;Опыт\n            Чем я буду полезен\n            \n           &quot;,&quot;overflow_px&quot;:20}]}</code></div></details>
+
+    <details><summary>Скриншоты (1)</summary><div class="shots">
+             <figure><a href="screenshots/layout-page-webkit-emu.png" target="_blank"><img src="screenshots/layout-page-webkit-emu.png" alt="screenshots/layout-page-webkit-emu.png" loading="lazy"></a><figcaption>layout-page-webkit-emu.png</figcaption></figure>
+           </div></details>
+  </article>
+
+  <article class="card sev-minor">
+    <div class="card-head">
+      <span class="idx">#4</span>
+      <span class="sev sev-minor">Незначительно</span>
+      <span class="meta">score 2 · S · impact 2/5</span>
+    </div>
+    <h3>N текстовых элемента мельче Npx</h3>
+    <p class="expected"><b>Ожидалось:</b> Основной текст не мельче 12px на мобильном</p>
+    <p class="rec"><b>Рекомендация:</b> Поднять размер основного текста до 14px и выше</p>
+
+    <table class="occ">
+      <thead><tr><th>Страница</th><th>Устройство</th><th>Замер</th><th>Класс</th></tr></thead>
+      <tbody>
+        <tr>
+              <td><code>https://eduardwit.ru/</code></td>
+              <td><span class="dev">chromium-emu</span></td>
+              <td>15 текстовых элемента мельче 12px</td>
+              <td><span class="sev sev-minor">minor</span></td>
+            </tr>
+<tr>
+              <td><code>https://eduardwit.ru/</code></td>
+              <td><span class="dev">webkit-emu</span></td>
+              <td>15 текстовых элемента мельче 12px</td>
+              <td><span class="sev sev-minor">minor</span></td>
+            </tr>
+      </tbody>
+    </table>
+
+    <details><summary>Метрики (2)</summary><div class="metrics"><code>{&quot;tiny_text_count&quot;:15,&quot;items&quot;:[{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Топ-проекты&quot;,&quot;font_size_px&quot;:10},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;FastAPI + Celery&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;React + TypeScript&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;GigaChat-2 + Qwen&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;PostgreSQL + pgvector&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;ComfyUI + ControlNet&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Docker / Traefik&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;CrewAI&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;GigaChat API&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Python&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Supabase + pgvector&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Docker / Dokploy&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Python / FastAPI&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;OpenAI + GigaChat&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Supabase&quot;,&quot;font_size_px&quot;:11}]}</code><code>{&quot;tiny_text_count&quot;:15,&quot;items&quot;:[{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Топ-проекты&quot;,&quot;font_size_px&quot;:10},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;FastAPI + Celery&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;React + TypeScript&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;GigaChat-2 + Qwen&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;PostgreSQL + pgvector&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;ComfyUI + ControlNet&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Docker / Traefik&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;CrewAI&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;GigaChat API&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Python&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Supabase + pgvector&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Docker / Dokploy&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Python / FastAPI&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;OpenAI + GigaChat&quot;,&quot;font_size_px&quot;:11},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Supabase&quot;,&quot;font_size_px&quot;:11}]}</code></div></details>
+
+    <details><summary>Скриншоты (2)</summary><div class="shots">
+             <figure><a href="screenshots/layout-page-chromium-emu.png" target="_blank"><img src="screenshots/layout-page-chromium-emu.png" alt="screenshots/layout-page-chromium-emu.png" loading="lazy"></a><figcaption>layout-page-chromium-emu.png</figcaption></figure>
+<figure><a href="screenshots/layout-page-webkit-emu.png" target="_blank"><img src="screenshots/layout-page-webkit-emu.png" alt="screenshots/layout-page-webkit-emu.png" loading="lazy"></a><figcaption>layout-page-webkit-emu.png</figcaption></figure>
+           </div></details>
+  </article>
+
+  <article class="card sev-minor">
+    <div class="card-head">
+      <span class="idx">#5</span>
+      <span class="sev sev-minor">Незначительно</span>
+      <span class="meta">score 2 · S · impact 2/5</span>
+    </div>
+    <h3>N интерактивных элемента ближе Npx к нижнему краю экрана</h3>
+    <p class="expected"><b>Ожидалось:</b> Действия не попадают в системную зону жестовой навигации</p>
+    <p class="rec"><b>Рекомендация:</b> Добавить отступ снизу или вынести действия из нижней зоны экрана</p>
+
+    <table class="occ">
+      <thead><tr><th>Страница</th><th>Устройство</th><th>Замер</th><th>Класс</th></tr></thead>
+      <tbody>
+        <tr>
+              <td><code>https://eduardwit.ru/</code></td>
+              <td><span class="dev">chromium-emu</span></td>
+              <td>2 интерактивных элемента ближе 44px к нижнему краю экрана</td>
+              <td><span class="sev sev-minor">minor</span></td>
+            </tr>
+<tr>
+              <td><code>https://eduardwit.ru/</code></td>
+              <td><span class="dev">webkit-emu</span></td>
+              <td>2 интерактивных элемента ближе 44px к нижнему краю экрана</td>
+              <td><span class="sev sev-minor">minor</span></td>
+            </tr>
+      </tbody>
+    </table>
+
+    <details><summary>Метрики (2)</summary><div class="metrics"><code>{&quot;near_bottom_count&quot;:2,&quot;items&quot;:[{&quot;tag&quot;:&quot;button&quot;,&quot;text&quot;:&quot;Принять&quot;,&quot;distance_from_bottom_px&quot;:16},{&quot;tag&quot;:&quot;a&quot;,&quot;text&quot;:&quot;Подробнее&quot;,&quot;distance_from_bottom_px&quot;:24}]}</code><code>{&quot;near_bottom_count&quot;:2,&quot;items&quot;:[{&quot;tag&quot;:&quot;button&quot;,&quot;text&quot;:&quot;Принять&quot;,&quot;distance_from_bottom_px&quot;:16},{&quot;tag&quot;:&quot;a&quot;,&quot;text&quot;:&quot;Подробнее&quot;,&quot;distance_from_bottom_px&quot;:26}]}</code></div></details>
+
+    <details><summary>Скриншоты (2)</summary><div class="shots">
+             <figure><a href="screenshots/layout-page-chromium-emu.png" target="_blank"><img src="screenshots/layout-page-chromium-emu.png" alt="screenshots/layout-page-chromium-emu.png" loading="lazy"></a><figcaption>layout-page-chromium-emu.png</figcaption></figure>
+<figure><a href="screenshots/layout-page-webkit-emu.png" target="_blank"><img src="screenshots/layout-page-webkit-emu.png" alt="screenshots/layout-page-webkit-emu.png" loading="lazy"></a><figcaption>layout-page-webkit-emu.png</figcaption></figure>
+           </div></details>
+  </article>
+
+  <article class="card sev-minor">
+    <div class="card-head">
+      <span class="idx">#6</span>
+      <span class="sev sev-minor">Незначительно</span>
+      <span class="meta">score 2 · S · impact 2/5</span>
+    </div>
+    <h3>N интерактивных элемента меньше NxNpx (минимум Npx)</h3>
+    <p class="expected"><b>Ожидалось:</b> Интерактивные элементы не меньше 44x44px</p>
+    <p class="rec"><b>Рекомендация:</b> Увеличить тач-зону до 44x44px через padding или min-height</p>
+
+    <table class="occ">
+      <thead><tr><th>Страница</th><th>Устройство</th><th>Замер</th><th>Класс</th></tr></thead>
+      <tbody>
+        <tr>
+              <td><code>https://eduardwit.ru/</code></td>
+              <td><span class="dev">chromium-emu</span></td>
+              <td>47 интерактивных элемента меньше 44x44px (минимум 24px)</td>
+              <td><span class="sev sev-minor">minor</span></td>
+            </tr>
+<tr>
+              <td><code>https://eduardwit.ru/</code></td>
+              <td><span class="dev">webkit-emu</span></td>
+              <td>45 интерактивных элемента меньше 44x44px (минимум 24px)</td>
+              <td><span class="sev sev-minor">minor</span></td>
+            </tr>
+      </tbody>
+    </table>
+
+    <details><summary>Метрики (2)</summary><div class="metrics"><code>{&quot;too_small_count&quot;:47,&quot;controls_total&quot;:57,&quot;excluded_non_target&quot;:6,&quot;worst_side_px&quot;:24,&quot;items&quot;:[{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Смотреть кейсы&quot;,&quot;width_px&quot;:130,&quot;height_px&quot;:24,&quot;top_px&quot;:574,&quot;left_px&quot;:218,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Диплом&quot;,&quot;width_px&quot;:75,&quot;height_px&quot;:26,&quot;top_px&quot;:2223,&quot;left_px&quot;:99,&quot;smallest_side_px&quot;:26},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Диплом&quot;,&quot;width_px&quot;:75,&quot;height_px&quot;:26,&quot;top_px&quot;:2454,&quot;left_px&quot;:99,&quot;smallest_side_px&quot;:26},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Сертификат&quot;,&quot;width_px&quot;:100,&quot;height_px&quot;:26,&quot;top_px&quot;:2758,&quot;left_px&quot;:99,&quot;smallest_side_px&quot;:26},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Сертификат&quot;,&quot;width_px&quot;:100,&quot;height_px&quot;:26,&quot;top_px&quot;:3007,&quot;left_px&quot;:99,&quot;smallest_side_px&quot;:26},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Сертификат&quot;,&quot;width_px&quot;:100,&quot;height_px&quot;:26,&quot;top_px&quot;:3235,&quot;left_px&quot;:99,&quot;smallest_side_px&quot;:26},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;button&quot;,&quot;label&quot;:&quot;Все&quot;,&quot;width_px&quot;:58,&quot;height_px&quot;:34,&quot;top_px&quot;:6497,&quot;left_px&quot;:41,&quot;smallest_side_px&quot;:34},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;button&quot;,&quot;label&quot;:&quot;AI&quot;,&quot;width_px&quot;:47,&quot;height_px&quot;:34,&quot;top_px&quot;:6497,&quot;left_px&quot;:107,&quot;smallest_side_px&quot;:34},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;button&quot;,&quot;label&quot;:&quot;Автоматизация&quot;,&quot;width_px&quot;:133,&quot;height_px&quot;:34,&quot;top_px&quot;:6497,&quot;left_px&quot;:162,&quot;smallest_side_px&quot;:34},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;button&quot;,&quot;label&quot;:&quot;Боты&quot;,&quot;width_px&quot;:68,&quot;height_px&quot;:34,&quot;top_px&quot;:6497,&quot;left_px&quot;:303,&quot;smallest_side_px&quot;:34},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;button&quot;,&quot;label&quot;:&quot;Сайты&quot;,&quot;width_px&quot;:76,&quot;height_px&quot;:34,&quot;top_px&quot;:6539,&quot;left_px&quot;:71,&quot;smallest_side_px&quot;:34},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;button&quot;,&quot;label&quot;:&quot;Аналитика&quot;,&quot;width_px&quot;:103,&quot;height_px&quot;:34,&quot;top_px&quot;:6539,&quot;left_px&quot;:155,&quot;smallest_side_px&quot;:34},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;button&quot;,&quot;label&quot;:&quot;Медиа&quot;,&quot;width_px&quot;:76,&quot;height_px&quot;:34,&quot;top_px&quot;:6539,&quot;left_px&quot;:266,&quot;smallest_side_px&quot;:34},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:78,&quot;height_px&quot;:24,&quot;top_px&quot;:7054,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс и попробовать демо&quot;,&quot;width_px&quot;:214,&quot;height_px&quot;:24,&quot;top_px&quot;:7379,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:78,&quot;height_px&quot;:24,&quot;top_px&quot;:7697,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:78,&quot;height_px&quot;:24,&quot;top_px&quot;:8077,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Открыть сервис&quot;,&quot;width_px&quot;:106,&quot;height_px&quot;:24,&quot;top_px&quot;:8077,&quot;left_px&quot;:125,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:78,&quot;height_px&quot;:24,&quot;top_px&quot;:8414,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:78,&quot;height_px&quot;:24,&quot;top_px&quot;:8794,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Открыть дашборд&quot;,&quot;width_px&quot;:118,&quot;height_px&quot;:24,&quot;top_px&quot;:8794,&quot;left_px&quot;:125,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:78,&quot;height_px&quot;:24,&quot;top_px&quot;:9056,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:78,&quot;height_px&quot;:24,&quot;top_px&quot;:9350,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:78,&quot;height_px&quot;:24,&quot;top_px&quot;:9688,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:78,&quot;height_px&quot;:24,&quot;top_px&quot;:10044,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24}]}</code><code>{&quot;too_small_count&quot;:45,&quot;controls_total&quot;:57,&quot;excluded_non_target&quot;:6,&quot;worst_side_px&quot;:24,&quot;items&quot;:[{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Диплом&quot;,&quot;width_px&quot;:82,&quot;height_px&quot;:26,&quot;top_px&quot;:2305,&quot;left_px&quot;:88,&quot;smallest_side_px&quot;:26},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Диплом&quot;,&quot;width_px&quot;:82,&quot;height_px&quot;:26,&quot;top_px&quot;:2536,&quot;left_px&quot;:88,&quot;smallest_side_px&quot;:26},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Сертификат&quot;,&quot;width_px&quot;:112,&quot;height_px&quot;:26,&quot;top_px&quot;:2876,&quot;left_px&quot;:88,&quot;smallest_side_px&quot;:26},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Сертификат&quot;,&quot;width_px&quot;:112,&quot;height_px&quot;:26,&quot;top_px&quot;:3143,&quot;left_px&quot;:88,&quot;smallest_side_px&quot;:26},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Сертификат&quot;,&quot;width_px&quot;:112,&quot;height_px&quot;:26,&quot;top_px&quot;:3428,&quot;left_px&quot;:88,&quot;smallest_side_px&quot;:26},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;button&quot;,&quot;label&quot;:&quot;Все&quot;,&quot;width_px&quot;:60,&quot;height_px&quot;:34,&quot;top_px&quot;:6796,&quot;left_px&quot;:18,&quot;smallest_side_px&quot;:34},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;button&quot;,&quot;label&quot;:&quot;AI&quot;,&quot;width_px&quot;:49,&quot;height_px&quot;:34,&quot;top_px&quot;:6796,&quot;left_px&quot;:87,&quot;smallest_side_px&quot;:34},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;button&quot;,&quot;label&quot;:&quot;Автоматизация&quot;,&quot;width_px&quot;:148,&quot;height_px&quot;:34,&quot;top_px&quot;:6796,&quot;left_px&quot;:143,&quot;smallest_side_px&quot;:34},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;button&quot;,&quot;label&quot;:&quot;Боты&quot;,&quot;width_px&quot;:72,&quot;height_px&quot;:34,&quot;top_px&quot;:6796,&quot;left_px&quot;:300,&quot;smallest_side_px&quot;:34},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;button&quot;,&quot;label&quot;:&quot;Сайты&quot;,&quot;width_px&quot;:81,&quot;height_px&quot;:34,&quot;top_px&quot;:6837,&quot;left_px&quot;:47,&quot;smallest_side_px&quot;:34},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;button&quot;,&quot;label&quot;:&quot;Аналитика&quot;,&quot;width_px&quot;:115,&quot;height_px&quot;:34,&quot;top_px&quot;:6837,&quot;left_px&quot;:136,&quot;smallest_side_px&quot;:34},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;button&quot;,&quot;label&quot;:&quot;Медиа&quot;,&quot;width_px&quot;:84,&quot;height_px&quot;:34,&quot;top_px&quot;:6837,&quot;left_px&quot;:259,&quot;smallest_side_px&quot;:34},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:91,&quot;height_px&quot;:24,&quot;top_px&quot;:7392,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс и попробовать демо&quot;,&quot;width_px&quot;:248,&quot;height_px&quot;:24,&quot;top_px&quot;:7740,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:91,&quot;height_px&quot;:24,&quot;top_px&quot;:8077,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:91,&quot;height_px&quot;:24,&quot;top_px&quot;:8476,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Открыть сервис&quot;,&quot;width_px&quot;:120,&quot;height_px&quot;:24,&quot;top_px&quot;:8476,&quot;left_px&quot;:138,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:91,&quot;height_px&quot;:24,&quot;top_px&quot;:8833,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:91,&quot;height_px&quot;:24,&quot;top_px&quot;:9256,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Открыть дашборд&quot;,&quot;width_px&quot;:140,&quot;height_px&quot;:24,&quot;top_px&quot;:9256,&quot;left_px&quot;:138,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:91,&quot;height_px&quot;:24,&quot;top_px&quot;:9570,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:91,&quot;height_px&quot;:24,&quot;top_px&quot;:9884,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:91,&quot;height_px&quot;:24,&quot;top_px&quot;:10241,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:91,&quot;height_px&quot;:24,&quot;top_px&quot;:10598,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24},{&quot;el&quot;:&quot;ref: &lt;Node&gt;&quot;,&quot;fixedContext&quot;:false,&quot;tag&quot;:&quot;a&quot;,&quot;label&quot;:&quot;Читать кейс&quot;,&quot;width_px&quot;:91,&quot;height_px&quot;:24,&quot;top_px&quot;:10954,&quot;left_px&quot;:35,&quot;smallest_side_px&quot;:24}]}</code></div></details>
+
+    <details><summary>Скриншоты (2)</summary><div class="shots">
+             <figure><a href="screenshots/touch-page-chromium-emu.png" target="_blank"><img src="screenshots/touch-page-chromium-emu.png" alt="screenshots/touch-page-chromium-emu.png" loading="lazy"></a><figcaption>touch-page-chromium-emu.png</figcaption></figure>
+<figure><a href="screenshots/touch-page-webkit-emu.png" target="_blank"><img src="screenshots/touch-page-webkit-emu.png" alt="screenshots/touch-page-webkit-emu.png" loading="lazy"></a><figcaption>touch-page-webkit-emu.png</figcaption></figure>
+           </div></details>
+  </article>
+
+  <article class="card sev-minor">
+    <div class="card-head">
+      <span class="idx">#7</span>
+      <span class="sev sev-minor">Незначительно</span>
+      <span class="meta">score 2 · S · impact 2/5</span>
+    </div>
+    <h3>N текстовых элемента с контрастом ниже WCAG AA (минимум N.N:N)</h3>
+    <p class="expected"><b>Ожидалось:</b> Контраст не ниже 4.5:1 для обычного текста и 3:1 для крупного</p>
+    <p class="rec"><b>Рекомендация:</b> Поднять контраст текста: осветлить фон подтекста или затемнить сам текст</p>
+
+    <table class="occ">
+      <thead><tr><th>Страница</th><th>Устройство</th><th>Замер</th><th>Класс</th></tr></thead>
+      <tbody>
+        <tr>
+              <td><code>https://eduardwit.ru/</code></td>
+              <td><span class="dev">chromium-emu</span></td>
+              <td>5 текстовых элемента с контрастом ниже WCAG AA (минимум 4.48:1)</td>
+              <td><span class="sev sev-minor">minor</span></td>
+            </tr>
+<tr>
+              <td><code>https://eduardwit.ru/</code></td>
+              <td><span class="dev">webkit-emu</span></td>
+              <td>5 текстовых элемента с контрастом ниже WCAG AA (минимум 4.48:1)</td>
+              <td><span class="sev sev-minor">minor</span></td>
+            </tr>
+      </tbody>
+    </table>
+
+    <details><summary>Метрики (2)</summary><div class="metrics"><code>{&quot;low_contrast_count&quot;:5,&quot;worst_ratio&quot;:4.48,&quot;items&quot;:[{&quot;tag&quot;:&quot;p&quot;,&quot;text&quot;:&quot;После диалога вы сможете передать нужные&quot;,&quot;font_size_px&quot;:13,&quot;ratio&quot;:4.48,&quot;required&quot;:4.5,&quot;background_source&quot;:&quot;div&quot;},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Email&quot;,&quot;font_size_px&quot;:12,&quot;ratio&quot;:4.48,&quot;required&quot;:4.5,&quot;background_source&quot;:&quot;a&quot;},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Телефон&quot;,&quot;font_size_px&quot;:12,&quot;ratio&quot;:4.48,&quot;required&quot;:4.5,&quot;background_source&quot;:&quot;a&quot;},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Telegram&quot;,&quot;font_size_px&quot;:12,&quot;ratio&quot;:4.48,&quot;required&quot;:4.5,&quot;background_source&quot;:&quot;a&quot;},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Заявки и сметы&quot;,&quot;font_size_px&quot;:12,&quot;ratio&quot;:4.48,&quot;required&quot;:4.5,&quot;background_source&quot;:&quot;div&quot;}]}</code><code>{&quot;low_contrast_count&quot;:5,&quot;worst_ratio&quot;:4.48,&quot;items&quot;:[{&quot;tag&quot;:&quot;p&quot;,&quot;text&quot;:&quot;После диалога вы сможете передать нужные&quot;,&quot;font_size_px&quot;:13,&quot;ratio&quot;:4.48,&quot;required&quot;:4.5,&quot;background_source&quot;:&quot;div&quot;},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Email&quot;,&quot;font_size_px&quot;:12,&quot;ratio&quot;:4.48,&quot;required&quot;:4.5,&quot;background_source&quot;:&quot;a&quot;},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Телефон&quot;,&quot;font_size_px&quot;:12,&quot;ratio&quot;:4.48,&quot;required&quot;:4.5,&quot;background_source&quot;:&quot;a&quot;},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Telegram&quot;,&quot;font_size_px&quot;:12,&quot;ratio&quot;:4.48,&quot;required&quot;:4.5,&quot;background_source&quot;:&quot;a&quot;},{&quot;tag&quot;:&quot;span&quot;,&quot;text&quot;:&quot;Заявки и сметы&quot;,&quot;font_size_px&quot;:12,&quot;ratio&quot;:4.48,&quot;required&quot;:4.5,&quot;background_source&quot;:&quot;div&quot;}]}</code></div></details>
+
+    <details><summary>Скриншоты (2)</summary><div class="shots">
+             <figure><a href="screenshots/a11y-page-chromium-emu.png" target="_blank"><img src="screenshots/a11y-page-chromium-emu.png" alt="screenshots/a11y-page-chromium-emu.png" loading="lazy"></a><figcaption>a11y-page-chromium-emu.png</figcaption></figure>
+<figure><a href="screenshots/a11y-page-webkit-emu.png" target="_blank"><img src="screenshots/a11y-page-webkit-emu.png" alt="screenshots/a11y-page-webkit-emu.png" loading="lazy"></a><figcaption>a11y-page-webkit-emu.png</figcaption></figure>
+           </div></details>
+  </article>
+
+  <article class="card sev-minor">
+    <div class="card-head">
+      <span class="idx">#8</span>
+      <span class="sev sev-minor">Незначительно</span>
+      <span class="meta">score 2 · S · impact 2/5</span>
+    </div>
+    <h3>N пары элементов расположены ближе Npx друг к другу</h3>
+    <p class="expected"><b>Ожидалось:</b> Между соседними действиями зазор не меньше 8px</p>
+    <p class="rec"><b>Рекомендация:</b> Увеличить отступ между соседними кнопками и ссылками</p>
+
+    <table class="occ">
+      <thead><tr><th>Страница</th><th>Устройство</th><th>Замер</th><th>Класс</th></tr></thead>
+      <tbody>
+        <tr>
+              <td><code>https://eduardwit.ru/</code></td>
+              <td><span class="dev">webkit-emu</span></td>
+              <td>7 пары элементов расположены ближе 8px друг к другу</td>
+              <td><span class="sev sev-minor">minor</span></td>
+            </tr>
+      </tbody>
+    </table>
+
+    <details><summary>Метрики (1)</summary><div class="metrics"><code>{&quot;close_pairs_count&quot;:7,&quot;items&quot;:[{&quot;a&quot;:{&quot;label&quot;:&quot;Все&quot;,&quot;tag&quot;:&quot;button&quot;},&quot;b&quot;:{&quot;label&quot;:&quot;Сайты&quot;,&quot;tag&quot;:&quot;button&quot;},&quot;gap_px&quot;:7},{&quot;a&quot;:{&quot;label&quot;:&quot;AI&quot;,&quot;tag&quot;:&quot;button&quot;},&quot;b&quot;:{&quot;label&quot;:&quot;Автоматизация&quot;,&quot;tag&quot;:&quot;button&quot;},&quot;gap_px&quot;:7},{&quot;a&quot;:{&quot;label&quot;:&quot;AI&quot;,&quot;tag&quot;:&quot;button&quot;},&quot;b&quot;:{&quot;label&quot;:&quot;Сайты&quot;,&quot;tag&quot;:&quot;button&quot;},&quot;gap_px&quot;:7},{&quot;a&quot;:{&quot;label&quot;:&quot;AI&quot;,&quot;tag&quot;:&quot;button&quot;},&quot;b&quot;:{&quot;label&quot;:&quot;Аналитика&quot;,&quot;tag&quot;:&quot;button&quot;},&quot;gap_px&quot;:7},{&quot;a&quot;:{&quot;label&quot;:&quot;Автоматизация&quot;,&quot;tag&quot;:&quot;button&quot;},&quot;b&quot;:{&quot;label&quot;:&quot;Аналитика&quot;,&quot;tag&quot;:&quot;button&quot;},&quot;gap_px&quot;:7},{&quot;a&quot;:{&quot;label&quot;:&quot;Автоматизация&quot;,&quot;tag&quot;:&quot;button&quot;},&quot;b&quot;:{&quot;label&quot;:&quot;Медиа&quot;,&quot;tag&quot;:&quot;button&quot;},&quot;gap_px&quot;:7},{&quot;a&quot;:{&quot;label&quot;:&quot;Боты&quot;,&quot;tag&quot;:&quot;button&quot;},&quot;b&quot;:{&quot;label&quot;:&quot;Медиа&quot;,&quot;tag&quot;:&quot;button&quot;},&quot;gap_px&quot;:7}]}</code></div></details>
+
+    <details><summary>Скриншоты (1)</summary><div class="shots">
+             <figure><a href="screenshots/touch-page-webkit-emu.png" target="_blank"><img src="screenshots/touch-page-webkit-emu.png" alt="screenshots/touch-page-webkit-emu.png" loading="lazy"></a><figcaption>touch-page-webkit-emu.png</figcaption></figure>
+           </div></details>
+  </article>
+
+  <article class="card sev-minor">
+    <div class="card-head">
+      <span class="idx">#9</span>
+      <span class="sev sev-minor">Незначительно</span>
+      <span class="meta">score 1 · S · impact 1/5</span>
+    </div>
+    <h3>Нарушена иерархия заголовков: hN — N шт., пропусков уровней — N</h3>
+    <p class="expected"><b>Ожидалось:</b> Ровно один h1 и отсутствие пропусков уровней</p>
+    <p class="rec"><b>Рекомендация:</b> Выстроить иерархию заголовков без пропуска уровней</p>
+
+    <table class="occ">
+      <thead><tr><th>Страница</th><th>Устройство</th><th>Замер</th><th>Класс</th></tr></thead>
+      <tbody>
+        <tr>
+              <td><code>https://eduardwit.ru/</code></td>
+              <td><span class="dev">chromium-emu</span></td>
+              <td>Нарушена иерархия заголовков: h1 — 1 шт., пропусков уровней — 1</td>
+              <td><span class="sev sev-minor">minor</span></td>
+            </tr>
+<tr>
+              <td><code>https://eduardwit.ru/</code></td>
+              <td><span class="dev">webkit-emu</span></td>
+              <td>Нарушена иерархия заголовков: h1 — 1 шт., пропусков уровней — 1</td>
+              <td><span class="sev sev-minor">minor</span></td>
+            </tr>
+      </tbody>
+    </table>
+
+    <details><summary>Метрики (2)</summary><div class="metrics"><code>{&quot;h1_count&quot;:1,&quot;headings_total&quot;:22,&quot;heading_gaps&quot;:[{&quot;from&quot;:2,&quot;to&quot;:4,&quot;text&quot;:&quot;HTML5 / CSS3 / SCSS&quot;}]}</code><code>{&quot;h1_count&quot;:1,&quot;headings_total&quot;:22,&quot;heading_gaps&quot;:[{&quot;from&quot;:2,&quot;to&quot;:4,&quot;text&quot;:&quot;HTML5 / CSS3 / SCSS&quot;}]}</code></div></details>
+
+    <details><summary>Скриншоты (2)</summary><div class="shots">
+             <figure><a href="screenshots/a11y-page-chromium-emu.png" target="_blank"><img src="screenshots/a11y-page-chromium-emu.png" alt="screenshots/a11y-page-chromium-emu.png" loading="lazy"></a><figcaption>a11y-page-chromium-emu.png</figcaption></figure>
+<figure><a href="screenshots/a11y-page-webkit-emu.png" target="_blank"><img src="screenshots/a11y-page-webkit-emu.png" alt="screenshots/a11y-page-webkit-emu.png" loading="lazy"></a><figcaption>a11y-page-webkit-emu.png</figcaption></figure>
+           </div></details>
+  </article>
+
+<section><h2>Не покрыто</h2><ul><li>Ручные сценарии s2–s9: выбор тарифа, регистрация, оплата, выдача доступа, продление, отмена, Telegram-бот, поддержка. Автоматический прогон их не покрывает.</li><li>Реальные устройства (iPhone, Android): только эмуляция движков webkit-emu и chromium-emu; iOS-специфика проверяется вручную по method/ios-manual-checklist.md.</li><li>Полный Lighthouse-аудит и контраст текста на фоне с background-image не выполнялись.</li><li>Формы на странице не отправлялись: автоматический прогон только читает страницу.</li><li>Проверка цены на странице отключена (price_check=false).</li></ul></section>
+
+
+<footer>
+  Отчёт отрендерен из <code>findings.json</code> скриптом <code>checks/render-report.js</code>.
+  Каждый замер принадлежит указанному устройству-профилю; значения, полученные в эмуляции,
+  не следует выдавать за замеры на реальном устройстве.
+</footer>
+
+</div>
+</body>
+</html>
