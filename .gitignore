@@ -23,6 +23,9 @@ dashboard/proxy/.wrangler/
 test-results/
 playwright-report/
 
+# Временный файл с токеном для wrangler secret put
+.pat.tmp
+
 # Служебное
 .DS_Store
 Thumbs.db
