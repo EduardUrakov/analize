@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчёт UX-аудита — example.com</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #16181d; --muted: #5d6470; --line: #e3e6ea;
+    --blocker: #b3261e; --major: #a35a00; --minor: #3f6d3f; --accent: #1a4d8f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 24px 80px; }
+  header.top { border-bottom: 2px solid var(--fg); padding-bottom: 20px; margin-bottom: 32px; }
+  .kicker { text-transform: uppercase; letter-spacing: .09em; font-size: 12px; color: var(--muted); }
+  h1 { font-size: 30px; line-height: 1.2; margin: 8px 0 6px; }
+  .sub { color: var(--muted); font-size: 14px; }
+  h2 { font-size: 20px; margin: 44px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 10px; line-height: 1.35; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 8px; }
+  .tile { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; min-width: 132px; }
+  .tile .n { font-size: 26px; font-weight: 600; line-height: 1.1; }
+  .tile .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .note { background: #f7f8fa; border-left: 3px solid var(--accent); padding: 14px 18px; border-radius: 0 8px 8px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+  .st.ok { color: var(--minor); } .st.warn { color: var(--major); } .st.na { color: var(--muted); }
+  .reason { color: var(--muted); font-size: 13px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .card.sev-blocker { border-left: 4px solid var(--blocker); }
+  .card.sev-major { border-left: 4px solid var(--major); }
+  .card.sev-minor { border-left: 4px solid var(--minor); }
+  .card-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .idx { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .meta { font-size: 12px; color: var(--muted); margin-left: auto; }
+  .sev { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; padding: 2px 8px; border-radius: 999px; color: #fff; }
+  .sev-blocker { background: var(--blocker); } .sev-major { background: var(--major); } .sev-minor { background: var(--minor); }
+  .expected, .rec { margin: 6px 0; font-size: 14px; }
+  .occ { margin: 14px 0 4px; }
+  .dev { font-size: 12px; background: #eef1f5; padding: 2px 6px; border-radius: 4px; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; font-size: 13px; color: var(--accent); }
+  .metrics { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .metrics code { background: #f7f8fa; padding: 6px 8px; border-radius: 4px; display: block; overflow-x: auto; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; border: 1px solid var(--line); border-radius: 6px; display: block; }
+  .shots figcaption { font-size: 11px; color: var(--muted); margin-top: 4px; word-break: break-all; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  @media print { details { open: true; } .shots { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">UX-аудит · пилотный прогон</div>
+  <h1>example.com</h1>
+  <div class="sub">Каталог прогона <code>/home/runner/work/analize/analize/runs/2027-01-02_example.com-1vho</code> · сформировано 2027-01-02 08:26:57 UTC</div>
+</header>
+
+<div class="tiles">
+  <div class="tile"><div class="n">1</div><div class="l">Уникальных проблем</div></div>
+  <div class="tile"><div class="n">1</div><div class="l">Записей в реестре</div></div>
+  <div class="tile"><div class="n">0</div><div class="l">Блокеров</div></div>
+  <div class="tile"><div class="n">0</div><div class="l">Существенных</div></div>
+  <div class="tile"><div class="n">1</div><div class="l">Незначительных</div></div>
+</div>
+<p class="sub">Записей в реестре больше, чем проблем: одна проблема на разных страницах и устройствах даёт отдельную запись. Отчёт показывает проблемы, реестр — все замеры.</p>
+
+<section class="note"><h2>Платформенная оговорка</h2><p>Все замеры получены в эмуляции мобильный профиль: webkit-emu (390×844, DPR 3, движок WebKit), chromium-emu (412×915, DPR 3, движок Chromium). Реальный iPhone и реальный Android в этом прогоне не использовались, поэтому каждое значение несёт метку устройства. WebKit-эмуляция повторяет движок Safari, но не платформу iOS: системные элементы iOS, жесты и поведение WKWebView в ней не воспроизводятся.</p></section>
+
+<h2>Покрытие сценариев</h2>
+<table>
+  <thead><tr><th>Сценарий</th><th>Статус</th><th>Почему</th></tr></thead>
+  <tbody>
+<tr><td>s1 · Лендинг, первый визит</td><td class="st warn">◐ partial</td><td class="reason">Автоматические замеры одной страницы: вёрстка, тач-зоны, контраст, скорость, воронка. Ручное прохождение не выполнялось.</td></tr>
+<tr><td>s2 · Выбор тарифа до оплаты</td><td class="st na">— not_covered</td><td class="reason">Ручной сценарий: автоматический прогон его не покрывает.</td></tr>
+<tr><td>s3 · Регистрация и вход</td><td class="st na">— not_covered</td><td class="reason">Ручной сценарий: автоматический прогон его не покрывает.</td></tr>
+<tr><td>s4 · Оплата и промокод</td><td class="st na">— not_covered</td><td class="reason">Ручной сценарий: автоматический прогон его не покрывает.</td></tr>
+<tr><td>s5 · Выдача доступа</td><td class="st na">— not_covered</td><td class="reason">Ручной сценарий: автоматический прогон его не покрывает.</td></tr>
+<tr><td>s6 · Продление</td><td class="st na">— not_covered</td><td class="reason">Ручной сценарий: автоматический прогон его не покрывает.</td></tr>
+<tr><td>s7 · Отмена и возврат</td><td class="st na">— not_covered</td><td class="reason">Ручной сценарий: автоматический прогон его не покрывает.</td></tr>
+<tr><td>s8 · Telegram-бот</td><td class="st na">— not_covered</td><td class="reason">Ручной сценарий: автоматический прогон его не покрывает.</td></tr>
+<tr><td>s9 · Поддержка</td><td class="st na">— not_covered</td><td class="reason">Ручной сценарий: автоматический прогон его не покрывает.</td></tr>
+  </tbody>
+</table>
+
+<h2>Проблемы (1)</h2>
+
+  <article class="card sev-minor">
+    <div class="card-head">
+      <span class="idx">#1</span>
+      <span class="sev sev-minor">Незначительно</span>
+      <span class="meta">score 2 · S · impact 2/5</span>
+    </div>
+    <h3>N интерактивных элемента ближе Npx к нижнему краю экрана</h3>
+    <p class="expected"><b>Ожидалось:</b> Действия не попадают в системную зону жестовой навигации</p>
+    <p class="rec"><b>Рекомендация:</b> Добавить отступ снизу или вынести действия из нижней зоны экрана</p>
+
+    <table class="occ">
+      <thead><tr><th>Страница</th><th>Устройство</th><th>Замер</th><th>Класс</th></tr></thead>
+      <tbody>
+        <tr>
+              <td><code>https://example.com/</code></td>
+              <td><span class="dev">chromium-emu</span></td>
+              <td>1 интерактивных элемента ближе 44px к нижнему краю экрана</td>
+              <td><span class="sev sev-minor">minor</span></td>
+            </tr>
+      </tbody>
+    </table>
+
+    <details><summary>Метрики (1)</summary><div class="metrics"><code>{&quot;near_bottom_count&quot;:1,&quot;items&quot;:[{&quot;tag&quot;:&quot;a&quot;,&quot;text&quot;:&quot;Learn more&quot;,&quot;distance_from_bottom_px&quot;:12}]}</code></div></details>
+
+    <details><summary>Скриншоты (1)</summary><div class="shots">
+             <figure><a href="screenshots/layout-page-chromium-emu.png" target="_blank"><img src="screenshots/layout-page-chromium-emu.png" alt="screenshots/layout-page-chromium-emu.png" loading="lazy"></a><figcaption>layout-page-chromium-emu.png</figcaption></figure>
+           </div></details>
+  </article>
+
+<section><h2>Не покрыто</h2><ul><li>Ручные сценарии s2–s9: выбор тарифа, регистрация, оплата, выдача доступа, продление, отмена, Telegram-бот, поддержка. Автоматический прогон их не покрывает.</li><li>Реальные устройства (iPhone, Android): только эмуляция движков webkit-emu и chromium-emu; iOS-специфика проверяется вручную по method/ios-manual-checklist.md.</li><li>Полный Lighthouse-аудит и контраст текста на фоне с background-image не выполнялись.</li><li>Формы на странице не отправлялись: автоматический прогон только читает страницу.</li></ul></section>
+
+
+<footer>
+  Отчёт отрендерен из <code>findings.json</code> скриптом <code>checks/render-report.js</code>.
+  Каждый замер принадлежит указанному устройству-профилю; значения, полученные в эмуляции,
+  не следует выдавать за замеры на реальном устройстве.
+</footer>
+
+</div>
+</body>
+</html>
