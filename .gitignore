@@ -26,6 +26,9 @@ playwright-report/
 # Временный файл с токеном для wrangler secret put
 .pat.tmp
 
+# Временный локальный прокси для теста UI в браузере
+dashboard/proxy/_local-test.cjs
+
 # Служебное
 .DS_Store
 Thumbs.db
